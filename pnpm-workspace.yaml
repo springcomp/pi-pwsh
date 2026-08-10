@@ -1,0 +1,7 @@
+ignoredBuiltDependencies:
+  - '@google/genai'
+  - protobufjs
+
+onlyBuiltDependencies:
+  - '@biomejs/biome'
+  - esbuild

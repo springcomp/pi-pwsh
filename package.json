@@ -1,0 +1,60 @@
+{
+	"name": "pi-pwsh",
+	"version": "0.1.0",
+	"description": "PowerShell user-bash backend extension for pi.dev.",
+	"type": "module",
+	"license": "MIT",
+	"author": "",
+	"packageManager": "pnpm@10.14.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OWNER/pi-pwsh.git"
+	},
+	"keywords": [
+		"pi-package",
+		"pi-extension",
+		"pi.dev",
+		"powershell",
+		"pwsh"
+	],
+	"files": [
+		"src",
+		"README.md",
+		"LICENSE"
+	],
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"import": "./src/index.ts"
+		}
+	},
+	"pi": {
+		"extensions": [
+			"./src/index.ts"
+		]
+	},
+	"scripts": {
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"check": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"ci": "pnpm check && pnpm typecheck && pnpm test"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@earendil-works/pi-coding-agent": "^0.79.1",
+		"@types/node": "^24.12.4",
+		"@vitest/coverage-v8": "^3.2.6",
+		"typescript": "^5.9.3",
+		"vitest": "^3.2.4"
+	},
+	"engines": {
+		"node": ">=22.18.0",
+		"pnpm": ">=10"
+	}
+}
